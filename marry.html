@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Marry</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Nhạc nền -->
+    <audio id="bgMusic" src="nhac.mp3"></audio>
+
+    <!-- Lá thư -->
+    <div class="envelope" onclick="openLetter()">
+      <div class="flap"></div>
+      <div class="paper">
+        <h2>💖 Gửi bạn 💖</h2>
+        <p>
+          Hè Lô 😊<br />
+          Giáng Sinh an lành, vui vẻ✨<br />
+          (đừng share cho ai❄️)
+        </p>
+      </div>
+    </div>
+
+    <!-- Cây thông -->
+    <div class="forest">
+      <div class="tree t1"></div>
+      <div class="tree t2"></div>
+      <div class="tree t3"></div>
+      <div class="tree t4"></div>
+    </div>
+
+    <!-- JS -->
+    <script src="snow.js"></script>
+    <script>
+      // Mở thư
+      function openLetter() {
+        document.querySelector(".envelope").classList.add("open");
+      }
+
+      // Phát nhạc từ giây thứ 5 nếu người vừa bấm nút
+      window.addEventListener("load", () => {
+        if (sessionStorage.getItem("playMusic") === "1") {
+          const audio = document.getElementById("bgMusic");
+          audio.currentTime = 5;
+          audio.play().catch((e) => console.log("Nhạc bị chặn:", e));
+          sessionStorage.removeItem("playMusic");
+        }
+      });
+    </script>
+  </body>
+</html>

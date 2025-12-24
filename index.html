@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Trang Index</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button class="magic-btn" onclick="goMarry()">BẤM VÀO ĐÂY</button>
+
+    <script src="snow.js"></script>
+    <script>
+      function goMarry() {
+        // Tạo audio và bắt đầu từ giây thứ 5
+        const audio = new Audio("nhac.mp3");
+        audio.currentTime = 5;
+        audio
+          .play()
+          .then(() => {
+            // Khi nhạc bắt đầu, đánh dấu để marry.html biết
+            sessionStorage.setItem("playMusic", "1");
+            window.location.href = "marry.html";
+          })
+          .catch(() => {
+            // Nếu bị chặn, vẫn chuyển trang
+            window.location.href = "marry.html";
+          });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,237 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(#00111a, #003);
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+/* Khu rừng phía xa */
+.forest {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40vh; /* tăng chiều cao rừng */
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Cây thông silhouette - nhiều tầng lá */
+.tree {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Lá tầng 1 - lớn hơn */
+.tree::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -30px;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 60px solid rgba(0, 0, 0, 0.5);
+}
+
+/* Lá tầng 2 - lớn hơn */
+.tree::after {
+  content: "";
+  position: absolute;
+  bottom: 40px;
+  left: -25px;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 50px solid rgba(0, 0, 0, 0.5);
+}
+
+/* Thân cây dài hơn */
+.trunk {
+  position: absolute;
+  bottom: 0;
+  left: -7px;
+  width: 14px;
+  height: 40px; /* tăng chiều cao thân */
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Các cây khác nhau về vị trí, tỉ lệ, mờ */
+.t1 {
+  left: 10%;
+  transform: scale(1);
+  opacity: 0.5;
+}
+.t2 {
+  left: 30%;
+  transform: scale(1.1);
+  opacity: 0.55;
+}
+.t3 {
+  left: 55%;
+  transform: scale(0.9);
+  opacity: 0.5;
+}
+.t4 {
+  left: 75%;
+  transform: scale(0.8);
+  opacity: 0.45;
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+}
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+/* Button ở giữa */
+.magic-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  padding: 20px 50px;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  background: #111;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+
+  /* hiệu ứng tim đập */
+  animation: heartbeat 1.5s infinite;
+
+  /* để viền chạy hoạt động */
+  z-index: 10;
+}
+
+/* Viền chạy màu */
+.magic-btn::before {
+  content: "";
+  position: absolute;
+  inset: -0px;
+  border-radius: 50px;
+  background: linear-gradient(
+    45deg,
+    red,
+    orange,
+    yellow,
+    lime,
+    cyan,
+    blue,
+    violet,
+    red
+  );
+  background-size: 400%;
+  z-index: -1;
+  animation: borderRun 4s linear infinite;
+}
+
+/* Lớp che bên trong để tạo viền */
+.magic-btn::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: #111;
+  border-radius: 50px;
+  z-index: -1;
+}
+
+/* Animation tim đập */
+@keyframes heartbeat {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Animation viền chạy */
+@keyframes borderRun {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 400% 50%;
+  }
+}
+/* Bao thư */
+.envelope {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 170px;
+  background: #c0392b;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Nắp thư (tam giác) */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 85px solid #e74c3c;
+  transform-origin: top;
+  transition: 0.6s ease;
+  z-index: 3;
+}
+
+/* Giấy bên trong */
+.paper {
+  position: absolute;
+  bottom: -100%;
+  left: 10px;
+  width: 240px;
+  height: 150px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 15px;
+  box-sizing: border-box;
+  text-align: center;
+  transition: 0.6s ease;
+  z-index: 2;
+}
+
+.paper h2 {
+  margin: 0;
+  color: #e74c3c;
+}
+
+.paper p {
+  font-size: 14px;
+  color: #333;
+}
+
+/* Khi mở thư */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .paper {
+  bottom: 10px;
+}
