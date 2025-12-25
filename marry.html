@@ -8,7 +8,41 @@
   <body>
     <!-- Nhạc nền -->
     <audio id="bgMusic" src="nhac.mp3"></audio>
+    <div class="christmas-tree">
+      <!-- tạo 120 ngôi sao -->
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <script>
+        const stars = document.querySelectorAll(".christmas-tree span");
+        stars.forEach((star, i) => {
+          star.style.setProperty("--i", i);
+        });
+      </script>
 
+      <!-- copy thêm cho đủ ~120 span -->
+    </div>
     <!-- Lá thư -->
     <div class="envelope" onclick="openLetter()">
       <div class="flap"></div>
@@ -19,6 +53,13 @@
           Giáng Sinh an lành, vui vẻ✨<br />
           (đừng share cho ai❄️)
         </p>
+
+        <button
+          class="back-btn"
+          onclick="event.stopPropagation(); closeLetter();"
+        >
+          Quay lại
+        </button>
       </div>
     </div>
 
@@ -31,14 +72,23 @@
     </div>
 
     <!-- JS -->
+    <script>
+      function closeLetter() {
+        document.querySelector(".envelope").classList.remove("open");
+      }
+    </script>
+
     <script src="snow.js"></script>
     <script>
-      // Mở thư
       function openLetter() {
         document.querySelector(".envelope").classList.add("open");
       }
 
-      // Phát nhạc từ giây thứ 5 nếu người vừa bấm nút
+      function closeLetter() {
+        document.querySelector(".envelope").classList.remove("open");
+      }
+    </script>
+    <script>
       window.addEventListener("load", () => {
         if (sessionStorage.getItem("playMusic") === "1") {
           const audio = document.getElementById("bgMusic");

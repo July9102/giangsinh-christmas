@@ -235,3 +235,172 @@ body {
 .envelope.open .paper {
   bottom: 10px;
 }
+.christmas-tree {
+  position: fixed;
+  bottom: 50px;
+  left: 50%;
+  transform-style: preserve-3d;
+  transform: translateX(-50%) rotateY(0deg);
+  width: 300px;
+  height: 300px;
+  animation: spin 12s linear infinite reverse;
+}
+
+.christmas-tree span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white;
+  transform-style: preserve-3d;
+
+  --y: calc(var(--i) * -2px);
+  --r: calc(120px - var(--i) * 1px);
+
+  transform: rotateY(calc(var(--i) * 15deg)) translate3d(var(--r), var(--y), 0);
+}
+
+/* Xoay cây */
+@keyframes spin {
+  from {
+    transform: translateX(-50%) rotateY(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotateY(360deg);
+  }
+}
+/* ===== LÁ THƯ - TRẠNG THÁI BAN ĐẦU ===== */
+.envelope {
+  position: fixed;
+  bottom: 80px;
+  left: 60px;
+  width: 160px;
+  height: 110px;
+  background: #c0392b;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+
+  transform: scale(0.7);
+  animation: letterBeat 1.6s infinite;
+
+  transition: all 0.8s ease;
+  z-index: 5;
+}
+
+/* Khi mở thì DỪNG tim đập */
+.envelope.open {
+  animation: none;
+
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+
+  width: 90vw;
+  height: 85vh;
+
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 999;
+  cursor: default;
+}
+/* ===== NẮP THƯ ===== */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+
+  border-left: 45vw solid transparent;
+  border-right: 45vw solid transparent;
+  border-top: 20vh solid #e74c3c;
+
+  transform-origin: top;
+  transition: 0.8s ease;
+  z-index: 3;
+}
+
+/* ===== GIẤY BÊN TRONG ===== */
+.paper {
+  position: absolute;
+  bottom: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 80vw;
+  height: 65vh;
+
+  background: #fff;
+  border-radius: 14px;
+  padding: 30px;
+  box-sizing: border-box;
+  text-align: center;
+
+  opacity: 0;
+  transition: 0.8s ease;
+  z-index: 2;
+  overflow-y: auto;
+}
+
+/* ===== KHI MỞ ===== */
+.envelope.open .flap {
+  transform: translateX(-50%) rotateX(180deg);
+}
+
+.envelope.open .paper {
+  bottom: 6vh;
+  opacity: 1;
+}
+
+/* ===== NỘI DUNG ===== */
+.paper h2 {
+  margin-top: 0;
+  font-size: 30px;
+  color: #e74c3c;
+}
+
+.paper p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+}
+.back-btn {
+  margin-top: 30px;
+  padding: 14px 40px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 75, 75, 0.6);
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+}
+/* Hiệu ứng tim đập */
+@keyframes letterBeat {
+  0% {
+    transform: scale(0.7);
+    box-shadow: 0 0 10px rgba(255, 80, 80, 0.4);
+  }
+  30% {
+    transform: scale(0.78);
+    box-shadow: 0 0 25px rgba(255, 80, 80, 0.9);
+  }
+  60% {
+    transform: scale(0.7);
+    box-shadow: 0 0 10px rgba(255, 80, 80, 0.4);
+  }
+  100% {
+    transform: scale(0.7);
+    box-shadow: 0 0 10px rgba(255, 80, 80, 0.4);
+  }
+}
